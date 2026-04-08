@@ -104,4 +104,4 @@ else:
     st.info("Enter employee details and click 'Calculate Salary' to see results")
 
 st.markdown("---")
-st.caption("DFK50083 Python Programming | Problem Based Assignment")
+
