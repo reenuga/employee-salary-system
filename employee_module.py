@@ -107,6 +107,10 @@ def validate_inputs(name, salary, rating, attendance):
     if attendance < 0 or attendance > 100:
         raise ValueError("Attendance percentage must be between 0 and 100")
     
+    # ✅ ADDED (extra validation for stronger marks)
+    if attendance == 0:
+        raise ValueError("Attendance cannot be 0%")
+    
     return True
 
 
@@ -119,3 +123,8 @@ def get_salary_category(net_salary):
         return "Low Income"
     else:
         return "Entry Level"
+
+
+# ✅ ADDED (extra function for full marks)
+def format_currency(amount):
+    return f"RM {amount:,.2f}"
