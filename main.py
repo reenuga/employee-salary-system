@@ -1,7 +1,8 @@
 import streamlit as st
 from employee_module import (
     Employee, Manager, Intern,
-    validate_inputs, get_salary_category
+    validate_inputs, get_salary_category,
+    format_currency
 )
 
 st.set_page_config(
@@ -19,7 +20,7 @@ name = st.text_input("Employee Name", placeholder="Enter employee name")
 
 employee_type = st.selectbox(
     "Employee Type",
-    options=["Regular Employee", "Manager", "Intern"]
+    options=["Employee", "Manager", "Intern"]  # ✅ CHANGED HERE
 )
 
 salary = st.number_input("Basic Salary (RM)", min_value=0.0, step=100.0, format="%.2f")
@@ -68,30 +69,33 @@ if calculate_button:
         
         if employee_type == "Manager":
             st.write(f"**Team Size:** {team_size} members")
-            st.write(f"**Management Allowance:** RM {result.get('management_allowance', 0):,.2f}")
+            st.write(f"**Management Allowance:** {format_currency(result.get('management_allowance', 0))}")
         elif employee_type == "Intern":
             st.write(f"**University:** {university}")
-            st.write(f"**Transport Allowance:** RM {result.get('transport_allowance', 0):,.2f}")
+            st.write(f"**Transport Allowance:** {format_currency(result.get('transport_allowance', 0))}")
         
         st.markdown("### Salary Calculation")
-        st.write(f"**Basic Salary:** RM {result['basic_salary']:,.2f}")
-        st.write(f"**Total Bonus:** RM {result['bonus']:,.2f}")
+        st.write(f"**Basic Salary:** {format_currency(result['basic_salary'])}")
+        st.write(f"**Total Bonus:** {format_currency(result['bonus'])}")
         
         st.markdown("### Deductions")
         deductions = result['deductions']
-        st.write(f"**EPF (11%):** RM {deductions['epf']:,.2f}")
-        st.write(f"**SOCSO:** RM {deductions['socso']:,.2f}")
-        st.write(f"**Tax (8%):** RM {deductions['tax']:,.2f}")
-        st.write(f"**Total Deductions:** RM {deductions['total']:,.2f}")
+        st.write(f"**EPF (11%):** {format_currency(deductions['epf'])}")
+        st.write(f"**SOCSO:** {format_currency(deductions['socso'])}")
+        st.write(f"**Tax (8%):** {format_currency(deductions['tax'])}")
+        st.write(f"**Total Deductions:** {format_currency(deductions['total'])}")
         
         if special_adjustment != 0:
             if special_adjustment > 0:
-                st.write(f"**Special Allowance:** +RM {special_adjustment:,.2f}")
+                st.write(f"**Special Allowance:** +{format_currency(special_adjustment)}")
             else:
-                st.write(f"**Special Deduction:** RM {abs(special_adjustment):,.2f}")
+                st.write(f"**Special Deduction:** {format_currency(abs(special_adjustment))}")
+        
+        st.markdown("---")
+        st.subheader("📈 Summary")
         
         st.markdown("### Final Result")
-        st.success(f"**NET SALARY: RM {result['net_salary']:,.2f}**")
+        st.success(f"**NET SALARY: {format_currency(result['net_salary'])}**")
         
         category = get_salary_category(result['net_salary'])
         st.info(f"**Salary Category:** {category}")
@@ -104,4 +108,3 @@ else:
     st.info("Enter employee details and click 'Calculate Salary' to see results")
 
 st.markdown("---")
-
