@@ -20,7 +20,7 @@ name = st.text_input("Employee Name", placeholder="Enter employee name")
 
 employee_type = st.selectbox(
     "Employee Type",
-    options=["Employee", "Manager", "Intern"]  # ✅ CHANGED HERE
+    options=["Employee", "Manager", "Intern"] 
 )
 
 salary = st.number_input("Basic Salary (RM)", min_value=0.0, step=100.0, format="%.2f")
